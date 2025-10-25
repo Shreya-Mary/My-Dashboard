@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1>My Dashboard</h1>
+    <ul>
+
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Welcome Back!</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Today's Tasks</h3>
+        <p>✔ Finish project report<br>✔ Call with mentor<br>✔ Update GitHub repo</p>
+      </div>
+      <div class="card">
+        <h3>Upcoming Events</h3>
+        <p>📅 Workshop at 5PM<br>📅 Team Meeting Tomorrow<br>📅 Hackathon this weekend</p>
+      </div>
+      <div class="card">
+        <h3>Quick Stats</h3>
+        <p>✅ 12 Tasks Completed<br>📩 5 New Messages<br>🔥 Streak: 7 days</p>
+      </div>
+    </div>
+
+    <!-- Messages Popup Button -->
+    <button id="messagesBtn">📩 View Messages</button>
+
+    <!-- Modal -->
+    <div id="messagesModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Messages</h2>
+        <div class="messages-list">
+          <div class="message"><strong>Alex:</strong> Don’t forget the meeting tomorrow!</div>
+          <div class="message"><strong>Maria:</strong> Can you share the report?</div>
+          <div class="message"><strong>John:</strong> Great work on the last project 👏</div>
+          <div class="message"><strong>Emma:</strong> Let’s catch up this weekend!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Get modal elements
+    const modal = document.getElementById("messagesModal");
+    const btn = document.getElementById("messagesBtn");
+    const span = document.querySelector(".close");
+
+    // Open modal
+    btn.onclick = function() {
+      modal.style.display = "block";
+    }
+
+    // Close modal
+    span.onclick = function() {
+      modal.style.display = "none";
+    }
+
+    // Close if clicked outside
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
